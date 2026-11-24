@@ -70,6 +70,10 @@ default-groups = ["dev", "test"{% if uses_docs %}, "docs"{% endif %}]
 
 [dependency-groups]
 dev = [
+    { include-group = "test" },
+{%- if uses_docs %}
+    { include-group = "docs" },
+{%- endif %}
 {%- if want_kernel %}
     "ipykernel>=7.1.0",
 {%- endif %}
@@ -79,39 +83,10 @@ dev = [
 {%- if want_notebook %}
     "notebook>=7",
 {%- endif %}
-    "pip>=25.3",
     "invoke>=2.2",
-    "wheel>=0.41.2",
+    "pip>=25.3",
     "watchdog>=3.0.0",
-    "tox>=4.11",
-    "tox-gh-actions<4,>=3",
-    "tox-uv>1.20",
-{%- if uses_docs %}
-    "mkdocs-awesome-nav>=3.3.0",
-    # "mkdocs-include-markdown-plugin>=6.0", # NOTE: Plugin not yet working with zensical: https://github.com/zensical/backlog/issues/127; Can use https://zensical.org/docs/studio/workflows/reusable-content/ with pymdownx.snippets
-    "mkdocstrings[python]>=0.23.0",
-    "zensical>=0.0.62",
-{%- endif %}
-    "mypy>=1.6.0",
-{%- if use_pytest %}
-    "pytest>=7.4.2",
-    "pytest-cov>=4.1.0",
-    "coverage>=7.3.1",
-{%- endif %}
-{%- if formatter == 'Black' %}
-    "black>=23.9.0",
-{%- endif %}
-{%- if hooks_tool == 'pre-commit' %}
-    "pre-commit>=3.3.1",
-{%- elif hooks_tool == 'prek' %}
-    "prek>=0.1.6",
-{%- endif %}
-    "ruff>=0.8",
-{%- if development_environment == "strict" %}
-    "pip-audit>=2.9.0",
-    "typeguard>=4.1.5",
-{%- endif %}
-    "commitizen>=3.10",
+    "wheel>=0.41.2",
 ]
 test = [
 {%- if formatter == 'Black' %}
